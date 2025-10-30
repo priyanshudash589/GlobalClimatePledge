@@ -24,14 +24,14 @@ export default function PledgeForm() {
     fetchData()
   }, [])
 
-  const handleCheckbox = (commitmentId: number) => {
-    setFormData((prev) => {
-      const updated = prev.commitments.includes(commitmentId)
-        ? prev.commitments.filter((id) => id !== commitmentId)
-        : [...prev.commitments, commitmentId]
-      return { ...prev, commitments: updated }
-    })
-  }
+  const handleCheckbox = (commitmentId: string) => {
+  setFormData((prev) => {
+    const updated = prev.commitments.includes(commitmentId)
+      ? prev.commitments.filter((id) => id !== commitmentId)
+      : [...prev.commitments, commitmentId];
+    return { ...prev, commitments: updated };
+  });
+};
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
